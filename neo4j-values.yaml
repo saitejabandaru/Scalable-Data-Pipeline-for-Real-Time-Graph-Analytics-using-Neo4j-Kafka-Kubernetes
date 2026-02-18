@@ -1,0 +1,23 @@
+neo4j:
+  name: neo4j-standalone
+  standalone: true
+  password: "project1phase2"
+  acceptLicenseAgreement: "yes"
+  edition: "enterprise"
+  resources:
+    cpu: "1"
+    memory: "2Gi"
+env:
+  NEO4J_PLUGINS: '["graph-data-science"]'
+config:
+  dbms.memory.heap.initial_size: "1G"
+  dbms.memory.heap.max_size: "1G"
+  dbms.memory.pagecache.size: "512M"
+  dbms.security.procedures.unrestricted: "gds.*"
+  dbms.security.procedures.allowlist: "gds.*"
+volumes:
+  data:
+    mode: defaultStorageClass
+    defaultStorageClass:
+      requests:
+        storage: 5Gi
